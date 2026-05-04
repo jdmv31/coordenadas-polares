@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Coordenadas Polares</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="icono.png">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="didactic-panel">
+            <h1>Coordenadas Polares</h1>
+            <p>Es un sistema de coordenadas bidimensional en el que cada punto del plano se determina por una distancia y un ángulo.</p>
+            
+            <div class="theory-box">
+                <h3>El Punto Polar</h3>
+                <ul>
+                    <li><strong>r (Radio):</strong> Distancia desde el origen (polo).</li>
+                    <li><strong>θ (Ángulo):</strong> Medido en grados o radianes desde el eje polar (eje x positivo).</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="simulator-area">
+            <div class="canvas-container">
+                <canvas id="polarCanvas" width="600" height="600"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <h3>Modo: Punto / Vector</h3>
+                    <label>Radio (r): <span id="r-val">5</span></label>
+                    <input type="range" id="r-input" min="0" max="10" step="0.5" value="5">
+                    
+                    <label>Ángulo (θ en grados): <span id="theta-val">45</span>°</label>
+                    <input type="range" id="theta-input" min="0" max="360" value="45">
+                </div>
+
+                <div class="control-group">
+                    <h3>Catálogo de Curvas Polares</h3>
+                    <select id="curve-select">
+                        <option value="none">Seleccionar curva...</option>
+                        <option value="rose">Rosa Polar: r = a \cos(k\θ)</option>
+                        <option value="cardioid">Cardioide: r = a(1 - \cos\θ)</option>
+                        <option value="spiral">Espiral de Arquímedes: r = a + b\θ</option>
+                    </select>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
